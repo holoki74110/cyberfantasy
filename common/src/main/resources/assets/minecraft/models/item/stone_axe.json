@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "minecraft:item/stone_axe"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 7401
+      },
+      "model": "cyberfantasy:item/axe_1"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7402
+      },
+      "model": "cyberfantasy:item/axe_2"
+    }
+  ]
+}

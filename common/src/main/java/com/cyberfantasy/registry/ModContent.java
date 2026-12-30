@@ -26,6 +26,9 @@ public final class ModContent {
             () -> new UpgradeForgeBlock(BlockBehaviour.Properties.of().strength(4.0f, 6.0f).requiresCorrectToolForDrops()
                     .sound(SoundType.METAL).lightLevel(state -> 7)));
 
+    public static final RegistrySupplier<Block> EARTH_WALL = BLOCKS.register("earth_wall",
+            () -> new Block(BlockBehaviour.Properties.of().strength(1.5f).sound(SoundType.GRAVEL).noLootTable()));
+
     public static final RegistrySupplier<Item> AETHER_CRYSTAL = ITEMS.register("aether_crystal", () -> new Item(new Item.Properties()));
     public static final RegistrySupplier<Item> BOSS_CORE = ITEMS.register("boss_core", () -> new Item(new Item.Properties().fireResistant()));
     public static final RegistrySupplier<Item> AETHER_ORE_ITEM = ITEMS.register("aether_ore",

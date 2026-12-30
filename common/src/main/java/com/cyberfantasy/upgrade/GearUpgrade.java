@@ -56,10 +56,25 @@ public final class GearUpgrade {
                 EquipmentSlotGroup.MAINHAND);
         stack.set(DataComponents.ATTRIBUTE_MODIFIERS, builder.build());
 
+        String bar = "\u25C6".repeat(tier) + "\u25C7".repeat(MAX_TIER - tier);
         stack.set(DataComponents.LORE, new ItemLore(List.of(
-                Component.translatable("tooltip.cyberfantasy.tier", tier, MAX_TIER).withStyle(ChatFormatting.AQUA))));
-        if (tier >= 3) {
+                gradient("\u2726 AETHER TIER " + tier + " \u2726"),
+                Component.literal(bar).withStyle(ChatFormatting.AQUA),
+                Component.literal("\u2694 +" + tier * 1.5 + " DMG").withStyle(ChatFormatting.GRAY))));
+        stack.set(DataComponents.CUSTOM_MODEL_DATA, new net.minecraft.world.item.component.CustomModelData(tier >= 3 ? 7402 : 7401));
+        if (tier >= 5) {
             stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
         }
+    }
+
+    private static Component gradient(String text) {
+        net.minecraft.network.chat.MutableComponent out = Component.empty();
+        for (int i = 0; i < text.length(); i++) {
+            float f = (float) i / text.length();
+            int rgb = ((int) (53 + 200 * f) << 16) | ((int) (224 - 130 * f) << 8) | 255;
+            out.append(Component.literal(String.valueOf(text.charAt(i)))
+                    .withStyle(style -> style.withColor(rgb).withBold(true).withItalic(false)));
+        }
+        return out;
     }
 }

@@ -7,5 +7,7 @@ public final class CyberFantasy {
 
     public static void init() {
         ModContent.register();
+        com.cyberfantasy.network.Net.init();
+        com.cyberfantasy.classes.ClassSystem.init();
     }
 }

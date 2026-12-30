@@ -5,6 +5,9 @@
   "name": "Cyber Fantasy",
   "environment": "*",
   "entrypoints": {
+    "client": [
+      "com.cyberfantasy.fabric.CyberFantasyFabricClient"
+    ],
     "main": [
       "com.cyberfantasy.fabric.CyberFantasyFabric"
     ]

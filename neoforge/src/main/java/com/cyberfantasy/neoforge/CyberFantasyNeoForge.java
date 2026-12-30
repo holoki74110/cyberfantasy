@@ -7,5 +7,8 @@ import net.neoforged.fml.common.Mod;
 public final class CyberFantasyNeoForge {
     public CyberFantasyNeoForge() {
         CyberFantasy.init();
+        if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
+            com.cyberfantasy.client.CyberFantasyClient.init();
+        }
     }
 }
