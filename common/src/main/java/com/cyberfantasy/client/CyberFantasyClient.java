@@ -13,8 +13,9 @@ import org.lwjgl.glfw.GLFW;
 
 public final class CyberFantasyClient {
     public static int chosen = -1, cdR, cdG;
-    public static final int[] xp = new int[3];
-    public static final int[] COLORS = {0xFF35E0FF, 0xFFFF5470, 0xFFFFC247};
+    public static final int[] xp = new int[10];
+    public static final int[] COLORS = {0xFF35E0FF, 0xFFFF5470, 0xFFFFC247, 0xFFB57BFF, 0xFF66E07A,
+            0xFF9CE04B, 0xFFFF8A3D, 0xFF3D8BFF, 0xFFE05CC8, 0xFFC8D2E8};
 
     private static KeyMapping key(String name, int code) {
         KeyMapping mapping = new KeyMapping("key.cyberfantasy." + name, InputConstants.Type.KEYSYM, code, "category.cyberfantasy");
@@ -31,9 +32,7 @@ public final class CyberFantasyClient {
         KeyMapping menu = key("menu", GLFW.GLFW_KEY_K);
         NetworkManager.registerReceiver(NetworkManager.Side.S2C, Net.Sync.TYPE, Net.Sync.CODEC, (s, ctx) -> ctx.queue(() -> {
             chosen = s.chosen();
-            xp[0] = s.xp0();
-            xp[1] = s.xp1();
-            xp[2] = s.xp2();
+            System.arraycopy(s.xp(), 0, xp, 0, Math.min(10, s.xp().length));
             cdR = s.cdR();
             cdG = s.cdG();
         }));
@@ -41,8 +40,8 @@ public final class CyberFantasyClient {
             if (mc.player == null) return;
             if (cdR > 0 && !mc.isPaused()) cdR--;
             if (cdG > 0 && !mc.isPaused()) cdG--;
-            while (skill.consumeClick()) NetworkManager.sendToServer(new Net.Action(3));
-            while (ultimate.consumeClick()) NetworkManager.sendToServer(new Net.Action(4));
+            while (skill.consumeClick()) NetworkManager.sendToServer(new Net.Action(10));
+            while (ultimate.consumeClick()) NetworkManager.sendToServer(new Net.Action(11));
             while (menu.consumeClick()) mc.setScreen(new ClassScreen());
         });
         ClientGuiEvent.RENDER_HUD.register((g, delta) -> hud(g));

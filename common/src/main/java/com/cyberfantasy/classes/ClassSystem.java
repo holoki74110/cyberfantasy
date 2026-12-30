@@ -2,6 +2,7 @@ package com.cyberfantasy.classes;
 
 import com.cyberfantasy.network.Net;
 import com.cyberfantasy.registry.ModContent;
+import com.cyberfantasy.skill.MoreSkills;
 import com.cyberfantasy.skill.Skills;
 import com.cyberfantasy.upgrade.GearUpgrade;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -16,9 +17,11 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 public final class ClassSystem {
-    public static final int SWORD = 0, AXE = 1, SHOVEL = 2;
+    public static final int SWORD = 0, AXE = 1, SHOVEL = 2, PICKAXE = 3, HOE = 4, BOW = 5,
+            CROSSBOW = 6, TRIDENT = 7, MACE = 8, SHIELD = 9;
     private static final int[] UNLOCK = {1, 10, 20, 35, 50};
     private static final int SWITCH_COST = 16;
 
@@ -29,13 +32,25 @@ public final class ClassSystem {
     public static boolean holds(ItemStack stack, int chosen) {
         return chosen == SWORD && stack.is(ItemTags.SWORDS)
                 || chosen == AXE && stack.is(ItemTags.AXES)
-                || chosen == SHOVEL && stack.is(ItemTags.SHOVELS);
+                || chosen == SHOVEL && stack.is(ItemTags.SHOVELS)
+                || chosen == PICKAXE && stack.is(ItemTags.PICKAXES)
+                || chosen == HOE && stack.is(ItemTags.HOES)
+                || chosen == BOW && stack.is(Items.BOW)
+                || chosen == CROSSBOW && stack.is(Items.CROSSBOW)
+                || chosen == TRIDENT && stack.is(Items.TRIDENT)
+                || chosen == MACE && stack.is(Items.MACE)
+                || chosen == SHIELD && stack.is(Items.SHIELD);
+    }
+
+    /** The item the class works with; shields are usually in the off hand. */
+    public static ItemStack gear(ServerPlayer player, int chosen) {
+        return chosen == SHIELD && player.getOffhandItem().is(Items.SHIELD) ? player.getOffhandItem() : player.getMainHandItem();
     }
 
     /** Skill tier usable now: limited by both mastery level and the held gear tier. */
     public static int power(ServerPlayer player) {
         ClassData.Profile p = ClassData.get(player);
-        ItemStack stack = player.getMainHandItem();
+        ItemStack stack = gear(player, p.chosen);
         if (p.chosen < 0 || !holds(stack, p.chosen)) return 0;
         int byLevel = 0;
         for (int need : UNLOCK) if (level(p.xp[p.chosen]) >= need) byLevel++;
@@ -45,13 +60,13 @@ public final class ClassSystem {
     public static void sync(ServerPlayer player) {
         ClassData.Profile p = ClassData.get(player);
         long now = player.server.overworld().getGameTime();
-        NetworkManager.sendToPlayer(player, new Net.Sync(p.chosen, p.xp[0], p.xp[1], p.xp[2],
+        NetworkManager.sendToPlayer(player, new Net.Sync(p.chosen, p.xp.clone(),
                 (int) Math.max(0, p.readyR - now), (int) Math.max(0, p.readyG - now)));
     }
 
     public static void action(ServerPlayer player, int id) {
         ClassData.Profile p = ClassData.get(player);
-        if (id >= 0 && id <= 2) {
+        if (id >= 0 && id <= 9) {
             if (p.chosen == id) return;
             if (p.chosen >= 0 && !player.isCreative()) {
                 var crystal = ModContent.AETHER_CRYSTAL.get();
@@ -63,16 +78,16 @@ public final class ClassSystem {
             }
             p.chosen = id;
             player.level().playSound(null, player.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 1f, 1f);
-        } else if (id == 3 || id == 4) {
-            int need = id == 3 ? 3 : 5;
+        } else if (id == 10 || id == 11) {
+            int need = id == 10 ? 3 : 5;
             long now = player.server.overworld().getGameTime();
-            long ready = id == 3 ? p.readyR : p.readyG;
+            long ready = id == 10 ? p.readyR : p.readyG;
             if (power(player) < need) {
                 player.displayClientMessage(Component.translatable("message.cyberfantasy.locked", need).withStyle(ChatFormatting.RED), true);
                 return;
             }
             if (now < ready) return;
-            if (id == 3) {
+            if (id == 10) {
                 p.readyR = now + 200;
                 Skills.active(player, p.chosen);
             } else {
@@ -85,7 +100,7 @@ public final class ClassSystem {
 
     private static void addXp(ServerPlayer player, int amount) {
         ClassData.Profile p = ClassData.get(player);
-        if (!holds(player.getMainHandItem(), p.chosen)) return;
+        if (!holds(gear(player, p.chosen), p.chosen)) return;
         int before = level(p.xp[p.chosen]);
         p.xp[p.chosen] = Math.min(980, p.xp[p.chosen] + amount);
         int after = level(p.xp[p.chosen]);
@@ -109,9 +124,20 @@ public final class ClassSystem {
                     && ClassData.get(player).chosen == SWORD && power(player) >= 4) {
                 player.heal(Math.min(2f, amount * 0.1f));
             }
+            MoreSkills.onHit(entity, source, amount);
+            return EventResult.pass();
+        });
+        EntityEvent.ADD.register((entity, level) -> {
+            MoreSkills.boostArrow(entity);
             return EventResult.pass();
         });
         BlockEvent.BREAK.register((level, pos, state, player, xp) -> {
+            int chosen = ClassData.get(player).chosen;
+            if (chosen == PICKAXE && state.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE)
+                    || chosen == HOE && state.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_HOE)
+                    || chosen == HOE && state.is(net.minecraft.tags.BlockTags.CROPS)) {
+                addXp(player, 1);
+            }
             if (ClassData.get(player).chosen == SHOVEL && state.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL)) {
                 addXp(player, 1);
             }

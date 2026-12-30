@@ -13,7 +13,7 @@ import java.util.UUID;
 public class ClassData extends SavedData {
     public static class Profile {
         public int chosen = -1;
-        public final int[] xp = new int[3];
+        public final int[] xp = new int[10];
         public long readyR, readyG;
     }
 
@@ -32,7 +32,7 @@ public class ClassData extends SavedData {
             CompoundTag t = tag.getCompound(key);
             Profile p = new Profile();
             p.chosen = t.getInt("class");
-            for (int i = 0; i < 3; i++) p.xp[i] = t.getInt("xp" + i);
+            for (int i = 0; i < 10; i++) p.xp[i] = t.getInt("xp" + i);
             data.players.put(UUID.fromString(key), p);
         }
         return data;
@@ -43,7 +43,7 @@ public class ClassData extends SavedData {
         players.forEach((id, p) -> {
             CompoundTag t = new CompoundTag();
             t.putInt("class", p.chosen);
-            for (int i = 0; i < 3; i++) t.putInt("xp" + i, p.xp[i]);
+            for (int i = 0; i < 10; i++) t.putInt("xp" + i, p.xp[i]);
             tag.put(id.toString(), t);
         });
         return tag;

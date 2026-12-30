@@ -35,6 +35,7 @@ public final class Skills {
     private static final List<Wall> WALLS = new ArrayList<>();
 
     public static void active(ServerPlayer p, int chosen) {
+        if (chosen > ClassSystem.SHOVEL) { MoreSkills.active(p, chosen); return; }
         ServerLevel level = p.serverLevel();
         Vec3 look = Vec3.directionFromRotation(0, p.getYRot());
         if (chosen == ClassSystem.SWORD) {
@@ -69,6 +70,7 @@ public final class Skills {
     }
 
     public static void ultimate(ServerPlayer p, int chosen) {
+        if (chosen > ClassSystem.SHOVEL) { MoreSkills.ultimate(p, chosen); return; }
         ServerLevel level = p.serverLevel();
         ParticleOptions effect = chosen == ClassSystem.SWORD ? ParticleTypes.END_ROD
                 : chosen == ClassSystem.AXE ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.CLOUD;
@@ -116,6 +118,16 @@ public final class Skills {
         passive(p, Attributes.ARMOR_TOUGHNESS, "tough", c == 1 && power >= 2 ? 4 : 0);
         passive(p, Attributes.ATTACK_KNOCKBACK, "knock", c == 2 && power >= 2 ? 1 : 0);
         passive(p, Attributes.KNOCKBACK_RESISTANCE, "steady", c == 2 && power >= 4 ? 0.6 : 0);
+        passive(p, Attributes.LUCK, "luck", c == 3 && power >= 2 || c == 4 && power >= 1 ? 2 : 0);
+        passive(p, Attributes.MOVEMENT_SPEED, "move", (c == 5 || c == 6) && power >= 1 ? 0.02 : 0);
+        passive(p, Attributes.SAFE_FALL_DISTANCE, "fall", c == 8 && power >= 2 ? 12 : 0);
+        passive(p, Attributes.ARMOR, "guard", c == 9 && power >= 1 ? 4 : 0);
+        passive(p, Attributes.ATTACK_DAMAGE, "extra", c == 3 && power >= 4 ? 3 : 0);
+        if (c == 3 && power >= 1) p.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 30, 1, true, false));
+        if (c == 4 && power >= 2 && p.getHealth() < p.getMaxHealth() * 0.6f) p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0, true, true));
+        if (c == 7 && power >= 1) p.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 30, 0, true, false));
+        if (c == 7 && power >= 2) p.addEffect(new MobEffectInstance(MobEffects.CONDUIT_POWER, 30, 0, true, false));
+        if (c == 8 && power >= 1) p.addEffect(new MobEffectInstance(MobEffects.JUMP, 30, 1, true, false));
         if (c == 2 && power >= 1) p.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 30, 1, true, false));
         if (c == 1 && power >= 4 && p.getHealth() < p.getMaxHealth() * 0.4f) {
             p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 30, 1, true, true));
