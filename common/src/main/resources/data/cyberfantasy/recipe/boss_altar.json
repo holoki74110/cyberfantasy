@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "SSS",
+    "SSS"
+  ],
+  "key": {
+    "C": {
+      "item": "cyberfantasy:aether_crystal"
+    },
+    "S": {
+      "item": "minecraft:stone_bricks"
+    }
+  },
+  "result": {
+    "id": "cyberfantasy:boss_altar",
+    "count": 1
+  }
+}

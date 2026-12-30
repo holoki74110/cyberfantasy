@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "cyberfantasy:boss_core"
+    },
+    "title": {
+      "translate": "quest.cyberfantasy.golem"
+    },
+    "description": {
+      "translate": "quest.cyberfantasy.golem.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "cyberfantasy:boss_core"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "cyberfantasy:forge"
+}

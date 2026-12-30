@@ -23,6 +23,9 @@ public final class CyberFantasyClient {
     }
 
     public static void init() {
+        dev.architectury.registry.client.level.entity.EntityRendererRegistry.register(com.cyberfantasy.registry.ModBosses.GOLEM, net.minecraft.client.renderer.entity.IronGolemRenderer::new);
+        dev.architectury.registry.client.level.entity.EntityRendererRegistry.register(com.cyberfantasy.registry.ModBosses.KNIGHT, net.minecraft.client.renderer.entity.WitherSkeletonRenderer::new);
+        dev.architectury.registry.client.level.entity.EntityRendererRegistry.register(com.cyberfantasy.registry.ModBosses.ARCHITECT, net.minecraft.client.renderer.entity.EvokerRenderer::new);
         KeyMapping skill = key("skill", GLFW.GLFW_KEY_R);
         KeyMapping ultimate = key("ultimate", GLFW.GLFW_KEY_G);
         KeyMapping menu = key("menu", GLFW.GLFW_KEY_K);

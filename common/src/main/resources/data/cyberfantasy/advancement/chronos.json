@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "cyberfantasy:chronos_core"
+    },
+    "title": {
+      "translate": "quest.cyberfantasy.chronos"
+    },
+    "description": {
+      "translate": "quest.cyberfantasy.chronos.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "cyberfantasy:chronos_core"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "cyberfantasy:golem"
+}

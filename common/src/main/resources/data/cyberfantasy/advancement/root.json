@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "cyberfantasy:aether_crystal"
+    },
+    "title": {
+      "translate": "quest.cyberfantasy.root"
+    },
+    "description": {
+      "translate": "quest.cyberfantasy.root.desc"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/deepslate_tiles.png"
+  },
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "cyberfantasy:aether_crystal"
+          }
+        ]
+      }
+    }
+  }
+}

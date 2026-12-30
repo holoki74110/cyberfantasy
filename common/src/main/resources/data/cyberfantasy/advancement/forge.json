@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "cyberfantasy:upgrade_forge"
+    },
+    "title": {
+      "translate": "quest.cyberfantasy.forge"
+    },
+    "description": {
+      "translate": "quest.cyberfantasy.forge.desc"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "cyberfantasy:upgrade_forge"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "cyberfantasy:root"
+}

@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "cyberfantasy:void_core"
+    },
+    "title": {
+      "translate": "quest.cyberfantasy.void"
+    },
+    "description": {
+      "translate": "quest.cyberfantasy.void.desc"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "get": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "cyberfantasy:void_core"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "cyberfantasy:chronos"
+}
