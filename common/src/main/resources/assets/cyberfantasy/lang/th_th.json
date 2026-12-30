@@ -1,0 +1,11 @@
+{
+  "block.cyberfantasy.aether_ore": "แร่อีเธอร์",
+  "block.cyberfantasy.upgrade_forge": "แท่นตีบวกพลังงาน",
+  "item.cyberfantasy.aether_crystal": "ผลึกอีเธอร์",
+  "item.cyberfantasy.boss_core": "แกนพลังงานบอส",
+  "itemGroup.cyberfantasy.main": "Cyber Fantasy",
+  "tooltip.cyberfantasy.tier": "ระดับอีเธอร์ %s/%s",
+  "message.cyberfantasy.max": "ระดับสูงสุดแล้ว",
+  "message.cyberfantasy.need": "ต้องใช้ผลึกอีเธอร์ %s และ Boss Core %s",
+  "message.cyberfantasy.success": "อัปเกรดเป็น Tier %s แล้ว"
+}

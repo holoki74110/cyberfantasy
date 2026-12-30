@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    " I ",
+    "III"
+  ],
+  "key": {
+    "C": {
+      "item": "cyberfantasy:aether_crystal"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "cyberfantasy:upgrade_forge",
+    "count": 1
+  }
+}

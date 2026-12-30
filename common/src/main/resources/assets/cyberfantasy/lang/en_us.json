@@ -1,0 +1,11 @@
+{
+  "block.cyberfantasy.aether_ore": "Aether Ore",
+  "block.cyberfantasy.upgrade_forge": "Upgrade Forge",
+  "item.cyberfantasy.aether_crystal": "Aether Crystal",
+  "item.cyberfantasy.boss_core": "Boss Core",
+  "itemGroup.cyberfantasy.main": "Cyber Fantasy",
+  "tooltip.cyberfantasy.tier": "Aether Tier %s/%s",
+  "message.cyberfantasy.max": "Already at max tier",
+  "message.cyberfantasy.need": "Need %s Aether Crystal and %s Boss Core",
+  "message.cyberfantasy.success": "Upgraded to Tier %s"
+}

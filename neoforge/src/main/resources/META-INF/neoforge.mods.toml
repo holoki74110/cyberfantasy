@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="cyberfantasy"
+version="${version}"
+displayName="Cyber Fantasy"
+
+[[dependencies.cyberfantasy]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.cyberfantasy]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.cyberfantasy]]
+modId="architectury"
+type="required"
+versionRange="[13.0,)"
+ordering="AFTER"
+side="BOTH"
